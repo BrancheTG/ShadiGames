@@ -150,19 +150,18 @@ namespace JeuDeShadi
         ///
         /// Aucune méthode d'aide n'est nécessaire ici : vous travaillez directement
         /// avec le tableau plateauDeJeu et les constantes fournies.
+        /// 
+        /// TODO ÉLÈVE :
+        ///     1. Parcourir les lignes avec une boucle.
+        ///     2. Pour chaque ligne, parcourir les colonnes avec une deuxième boucle.
+        ///     3. Vérifier si la case est jouable avec (x + y) % 2.
+        ///     4. Si la ligne est comprise entre 0 et 3, placer un pion NOIR.
+        ///     5. Si la ligne est comprise entre 6 et 9, placer un pion BLANC.
         /// </summary>
         void InitialiserPlateau()
         {
             plateauDeJeu = new int[TailleGrille, TailleGrille];
 
-            // TODO ÉLÈVE :
-            // 1. Parcourir les lignes avec une boucle.
-            // 2. Pour chaque ligne, parcourir les colonnes avec une deuxième boucle.
-            // 3. Vérifier si la case est jouable avec (x + y) % 2.
-            // 4. Si la ligne est comprise entre 0 et 3, placer un pion NOIR.
-            // 5. Si la ligne est comprise entre 6 et 9, placer un pion BLANC.
-            //
-            // Exemple de structure attendue :
             for (int i = 0; i<TailleGrille; i++)
             {
                 for (int j=0;j<TailleGrille;j++)
@@ -181,8 +180,6 @@ namespace JeuDeShadi
                     }
                 }
             }
-
-
             // CODE FOURNI : remet l'état général de la partie à zéro.
             ReinitialiserEtatPartie();
         }
@@ -194,14 +191,14 @@ namespace JeuDeShadi
         /// Noir  : +1 (vers le bas).
         ///
         /// Aucune méthode d'aide n'est nécessaire ici.
+        /// 
+        /// TODO ÉLÈVE :
+        ///  - si couleur vaut BLANC, retourner -1 ;
+        ///  - sinon, retourner +1.
+        ///  Utilisez if / else et return.
         /// </summary>
         int DirectionAvant(int couleur)
         {
-            // TODO ÉLÈVE :
-            // - si couleur vaut BLANC, retourner -1 ;
-            // - sinon, retourner +1.
-            // Utilisez if / else et return.
-            
             if (couleur == BLANC)
             {
                 return -1;
@@ -210,7 +207,6 @@ namespace JeuDeShadi
             {
                 return +1;
             }
-
         }
 
         /// <summary>
@@ -223,13 +219,13 @@ namespace JeuDeShadi
         ///
         /// Cette méthode sera réutilisée plus tard avant d'accéder à une case
         /// calculée du tableau.
+        /// 
+        /// TODO ÉLÈVE :
+        ///     Construisez une condition qui vérifie que x et y sont tous les deux
+        ///     des indices valides du tableau. Vous pouvez utiliser &&.
         /// </summary>
         bool DansLesLimites(int x, int y)
         {
-            // TODO ÉLÈVE :
-            // Construisez une condition qui vérifie que x et y sont tous les deux
-            // des indices valides du tableau. Vous pouvez utiliser &&.
-
             if ((x < TailleGrille && x >= 0) && (y < TailleGrille && y >= 0))
             {
                 return true;
@@ -261,16 +257,16 @@ namespace JeuDeShadi
         /// TerminerRechercheCoups()
         ///   Termine la recherche et applique les règles générales liées aux coups
         ///   trouvés, notamment la priorité des prises.
+        ///   
+        /// TODO ÉLÈVE :
+        ///     Parcourez tout le plateau avec deux boucles.
+        ///     Lorsqu'une case contient un pion de joueurCourant :
+        ///     - appelez MarquerPionTrouvePourTest(x, y) ;
+        ///     - appelez GenererCoupsPourPion(x, y).
         /// </summary>
         void RecalculerCoupsLegaux()
         {
             CommencerRechercheCoups();
-
-            // TODO ÉLÈVE :
-            // Parcourez tout le plateau avec deux boucles.
-            // Lorsqu'une case contient un pion de joueurCourant :
-            // - appelez MarquerPionTrouvePourTest(x, y) ;
-            // - appelez GenererCoupsPourPion(x, y).
 
             for (int i = 0; i < TailleGrille; i++)
             {
@@ -333,6 +329,7 @@ namespace JeuDeShadi
             // - l'ordre des vérifications ;
             // - la boucle et les conditions nécessaires.
 
+            
 
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
