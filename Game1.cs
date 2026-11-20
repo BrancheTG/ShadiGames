@@ -167,11 +167,11 @@ namespace JeuDeShadi
             {
                 for (int j=0;j<TailleGrille;j++)
                 {
-                    if ((i+j)%2==1 && i <=3)
+                    if ((i+j)%2==1 && j <=3)
                     {
                         plateauDeJeu[i, j] = NOIR;
                     }
-                    else if ((i+j)%2==1 && (i<=9 && i >= 6))
+                    else if ((i+j)%2==1 && (i<=9 && j >= 6))
                     {
                         plateauDeJeu[i, j] = BLANC;
                     }
@@ -229,14 +229,15 @@ namespace JeuDeShadi
             // TODO ÉLÈVE :
             // Construisez une condition qui vérifie que x et y sont tous les deux
             // des indices valides du tableau. Vous pouvez utiliser &&.
-            if ((x<=TailleGrille && x>0) && (y<=TailleGrille && y>0))
+
+            if ((x < TailleGrille && x >= 0) && (y < TailleGrille && y >= 0))
             {
                 return true;
             }
-            else 
+            else
             {
                 return false;
-            } 
+            }
         }
 
         /// <summary>
@@ -271,6 +272,17 @@ namespace JeuDeShadi
             // - appelez MarquerPionTrouvePourTest(x, y) ;
             // - appelez GenererCoupsPourPion(x, y).
 
+            //for (int i = 0; i < TailleGrille; i++)
+            //{
+
+            //    for (int j = 0; j < TailleGrille; j++)
+            //    {
+            //        if(i==joueurCourant || j==joueurCourant)
+            //        {
+            //            MarquerPionTrouvePourTest(i, j);
+            //        }
+            //    }
+            //}
 
             TerminerRechercheCoups();
         }
