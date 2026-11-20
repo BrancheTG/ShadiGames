@@ -272,17 +272,17 @@ namespace JeuDeShadi
             // - appelez MarquerPionTrouvePourTest(x, y) ;
             // - appelez GenererCoupsPourPion(x, y).
 
-            //for (int i = 0; i < TailleGrille; i++)
-            //{
+            for (int i = 0; i < TailleGrille; i++)
+            {
 
-            //    for (int j = 0; j < TailleGrille; j++)
-            //    {
-            //        if(i==joueurCourant || j==joueurCourant)
-            //        {
-            //            MarquerPionTrouvePourTest(i, j);
-            //        }
-            //    }
-            //}
+                for (int j = 0; j < TailleGrille; j++)
+                {
+                    if (plateauDeJeu[i,j]==joueurCourant)
+                    {
+                        MarquerPionTrouvePourTest(i, j);
+                    }
+                }
+            }
 
             TerminerRechercheCoups();
         }
