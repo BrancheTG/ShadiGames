@@ -276,10 +276,11 @@ namespace JeuDeShadi
                     if (plateauDeJeu[i,j]==joueurCourant)
                     {
                         MarquerPionTrouvePourTest(i, j);
+                        GenererCoupsPourPion(i,j);
                     }
                 }
             }
-
+            
             TerminerRechercheCoups();
         }
 
@@ -329,7 +330,45 @@ namespace JeuDeShadi
             // - l'ordre des vérifications ;
             // - la boucle et les conditions nécessaires.
 
-            
+            int xArrivee = 0;
+            int yArrivee = 0;
+           
+            //si il trouve un pion blanc
+            if(couleurPion== BLANC)
+            {
+                //// parcours les deux directions
+                //for (int i = 0; i < decalagesX[i];i++) 
+                //{
+                    xArrivee = x - 1;
+                    yArrivee = y - 1;
+                //}
+                AjouterDeplacement(x,y,xArrivee,yArrivee);
+                AjouterPrise(x,y,xArrivee, yArrivee);
+                
+            }
+            else if(couleurPion== NOIR)
+            {
+                xArrivee = x + 1;
+                yArrivee = y + 1;
+                AjouterDeplacement(x, y, xArrivee, yArrivee);
+            }
+            else
+            {
+            }
+
+            //if(couleurPion == VIDE)
+            //{
+
+            //}
+
+            //for(int i =0; i  < decalagesX.Length; i++)
+            //{
+            //    
+            //    if (DansLesLimites(x,y))
+            //    {
+                    
+            //    }
+            //}
 
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
