@@ -329,7 +329,8 @@ namespace JeuDeShadi
             // - les coordonnées à calculer ;
             // - l'ordre des vérifications ;
             // - la boucle et les conditions nécessaires.
-
+            int xDepart = 0;
+            int yDepart = 0;
             int xArrivee = 0;
             int yArrivee = 0;
             int [,] deplacementAvant = new int[xArrivee, yArrivee];
@@ -343,34 +344,19 @@ namespace JeuDeShadi
                 // verifie que les valeurs des cases d'arrivée sont dans les limites du jeux et si la case est libre, si oui ajoute le déplacement
                 if(DansLesLimites(xArrivee,yArrivee))
                 {
-                    if (plateauDeJeu[xArrivee,yArrivee]==VIDE)
+                    if(plateauDeJeu[xArrivee,yArrivee]==VIDE)
                     {
                         AjouterDeplacement(x, y, xArrivee, yArrivee);
                     }
+                    else if (plateauDeJeu[xArrivee,yArrivee]==CouleurAdverse()) //test pseudo code pour intègrer la 5 b / même si les method ou variables ne sont pas appeler correctement
+                    {
+                        xArrivee = x + 2;
+                        yArrivee = y + 2;
+
+                        AjouterPrise()
+                    }
                 }
             }
-            ////si il trouve un pion blanc
-            //if(couleurPion== BLANC)
-            //{
-            //    //// parcours les deux directions
-            //    //for (int i = 0; i < decalagesX[i];i++) 
-            //    //{
-            //        xArrivee = x - 1;
-            //        yArrivee = y - 1;
-            //    //}
-            //    AjouterDeplacement(x,y,xArrivee,yArrivee);
-                
-            //}
-            //else if(couleurPion== NOIR)
-            //{
-            //    xArrivee = x + 1;
-            //    yArrivee = y + 1;
-            //    AjouterDeplacement(x, y, xArrivee, yArrivee);
-            //}
-            //else
-            //{
-            //}
-           
             
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
@@ -387,7 +373,7 @@ namespace JeuDeShadi
             // AjouterPrise(...). À vous de construire les calculs, les boucles
             // et les conditions nécessaires.
 
-
+            
 
         }
 
