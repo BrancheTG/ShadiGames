@@ -332,44 +332,46 @@ namespace JeuDeShadi
 
             int xArrivee = 0;
             int yArrivee = 0;
+            int [,] deplacementAvant = new int[xArrivee, yArrivee];
            
-            //si il trouve un pion blanc
-            if(couleurPion== BLANC)
+            // Parcours decalagesX afin de tester les deux possibilité / et définit les cases d'arrivée
+            for(int i = 0;i< decalagesX.Length;i++)
             {
-                //// parcours les deux directions
-                //for (int i = 0; i < decalagesX[i];i++) 
-                //{
-                    xArrivee = x - 1;
-                    yArrivee = y - 1;
-                //}
-                AjouterDeplacement(x,y,xArrivee,yArrivee);
-                AjouterPrise(x,y,xArrivee, yArrivee);
+                xArrivee = x+decalagesX[i];
+                yArrivee = y+avant;
+
+                // verifie que les valeurs des cases d'arrivée sont dans les limites du jeux et si la case est libre, si oui ajoute le déplacement
+                if(DansLesLimites(xArrivee,yArrivee))
+                {
+                    if (plateauDeJeu[xArrivee,yArrivee]==VIDE)
+                    {
+                        AjouterDeplacement(x, y, xArrivee, yArrivee);
+                    }
+                }
+            }
+            ////si il trouve un pion blanc
+            //if(couleurPion== BLANC)
+            //{
+            //    //// parcours les deux directions
+            //    //for (int i = 0; i < decalagesX[i];i++) 
+            //    //{
+            //        xArrivee = x - 1;
+            //        yArrivee = y - 1;
+            //    //}
+            //    AjouterDeplacement(x,y,xArrivee,yArrivee);
                 
-            }
-            else if(couleurPion== NOIR)
-            {
-                xArrivee = x + 1;
-                yArrivee = y + 1;
-                AjouterDeplacement(x, y, xArrivee, yArrivee);
-            }
-            else
-            {
-            }
-
-            //if(couleurPion == VIDE)
-            //{
-
             //}
-
-            //for(int i =0; i  < decalagesX.Length; i++)
+            //else if(couleurPion== NOIR)
             //{
-            //    
-            //    if (DansLesLimites(x,y))
-            //    {
-                    
-            //    }
+            //    xArrivee = x + 1;
+            //    yArrivee = y + 1;
+            //    AjouterDeplacement(x, y, xArrivee, yArrivee);
             //}
-
+            //else
+            //{
+            //}
+           
+            
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
 
@@ -384,6 +386,9 @@ namespace JeuDeShadi
             // Utilisez DansLesLimites(...), EstUnAdversaire(...) et
             // AjouterPrise(...). À vous de construire les calculs, les boucles
             // et les conditions nécessaires.
+
+
+
         }
 
         /// <summary>
