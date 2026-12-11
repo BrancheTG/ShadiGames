@@ -399,9 +399,7 @@ namespace JeuDeShadi
                     }
                 }
             }
-
             
-
         }//end methode genererCoup
 
         /// <summary>
@@ -442,6 +440,40 @@ namespace JeuDeShadi
             // - sinon appeler TerminerTour(couleurPion).
             //
             // À vous de déterminer l'ordre des traitements et les calculs utiles.
+
+            // variables du millieu si prise
+            int xMillieu = 0;
+            int yMillieu = 0;
+
+            // enregistre la case de départ
+            int couleurPion = plateauDeJeu[xDepart,yDepart];
+            // Vide la case de départ
+            plateauDeJeu[xDepart, yDepart] = VIDE;
+            // enregistre la case d'arrivée
+            plateauDeJeu[xArrivee, yArrivee] = couleurPion;
+
+            // si c'est une prise supprime la case du millieu
+            if(estUnePrise==true)
+            {
+                xMillieu = (xDepart + xArrivee) / 2;
+                yMillieu = (yDepart + yArrivee) / 2;
+
+                plateauDeJeu[xMillieu,yMillieu] = VIDE;
+            }
+            // declare la victoire si le piont atteint la ligne adverse
+            if (couleurPion==NOIR && yArrivee==9)
+            {
+                DeclarerVictoire(NOIR);
+            }
+            else if (couleurPion == BLANC && yArrivee == 0)
+            {
+                DeclarerVictoire(BLANC);
+            }
+            // sinon termine le tour
+            else
+            {
+                TerminerTour(couleurPion);
+            }
         }
 
         // =====================================================================
