@@ -161,19 +161,22 @@ namespace JeuDeShadi
         void InitialiserPlateau()
         {
             plateauDeJeu = new int[TailleGrille, TailleGrille];
-
+            // genere le plateua de jeux
             for (int i = 0; i<TailleGrille; i++)
             {
                 for (int j=0;j<TailleGrille;j++)
                 {
+                    // si la case est impaire et elle dans les colonnes de 0 a 3 place un jeton noir
                     if ((i+j)%2==1 && j <=3)
                     {
                         plateauDeJeu[i, j] = NOIR;
                     }
+                    // si la case est impaire et elle dans les colonnes de 6 a 9 place un jeton blanc
                     else if ((i+j)%2==1 && (i<=9 && j >= 6))
                     {
                         plateauDeJeu[i, j] = BLANC;
                     }
+                    // sinon vide
                     else 
                     {
                         plateauDeJeu[i, j] = VIDE;
@@ -270,7 +273,6 @@ namespace JeuDeShadi
 
             for (int i = 0; i < TailleGrille; i++)
             {
-
                 for (int j = 0; j < TailleGrille; j++)
                 {
                     if (plateauDeJeu[i,j]==joueurCourant)
@@ -280,7 +282,6 @@ namespace JeuDeShadi
                     }
                 }
             }
-            
             TerminerRechercheCoups();
         }
 
@@ -320,16 +321,6 @@ namespace JeuDeShadi
             // Les deux directions horizontales possibles : gauche et droite.
             int[] decalagesX = { -1, 1 };
 
-            // TODO ÉLÈVE - A : DÉPLACEMENTS SIMPLES
-            // Un pion peut avancer d'une case en diagonale vers l'avant.
-            // Pour chaque direction horizontale, déterminez si une destination
-            // valide et libre existe. Si oui, utilisez AjouterDeplacement(...).
-            //
-            // À vous de déterminer :
-            // - les coordonnées à calculer ;
-            // - l'ordre des vérifications ;
-            // - la boucle et les conditions nécessaires.
-           
             int xArrivee = 0;
             int yArrivee = 0;
             int [,] deplacementAvant = new int[xArrivee, yArrivee];
@@ -341,55 +332,32 @@ namespace JeuDeShadi
                 yArrivee = y+avant;
 
                 // verifie que les valeurs des cases d'arrivée sont dans les limites du jeux et si la case est libre, si oui ajoute le déplacement
-                if(DansLesLimites(xArrivee,yArrivee))
+                if(DansLesLimites(xArrivee,yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
                 {
-                    if(plateauDeJeu[xArrivee,yArrivee]==VIDE)
-                    {
-                        AjouterDeplacement(x, y, xArrivee, yArrivee);
-                    }
-                    //tentative d'intégration de la partie 5b dans la 5a
-                    //else if (plateauDeJeu[xArrivee,yArrivee]==CouleurAdverse(NOIR)) //test pseudo code pour intègrer la 5 b / même si les method ou variables ne sont pas appeler correctement
-                    //{
-                    //    xArrivee = x + 2;
-                    //    yArrivee = y + 2;
-
-                    //    AjouterPrise()
-                    //}
+                    AjouterDeplacement(x, y, xArrivee, yArrivee);
                 }
             }
             
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
-            int xMillieu = 0;
-            int yMillieu = 0;
+            int xMilieu = 0;
+            int yMilieu = 0;
 
-            // TODO ÉLÈVE - B : PRISES
-            // Une prise est possible lorsqu'un pion adverse se trouve sur la case
-            // intermédiaire et que la case située juste derrière est libre.
-            //
-            // Vous devez examiner les combinaisons :
-            // - gauche / droite ;
-            // - avant / arrière.
-            //
-            // Utilisez DansLesLimites(...), EstUnAdversaire(...) et
-            // AjouterPrise(...). À vous de construire les calculs, les boucles
-            // et les conditions nécessaires.
-
-            // je parcours toutes les directions
+            // je parcours les lignes puis les colonnes
             for(int i=0; i<decalagesX.Length;i++)
             {
                 for(int j=0;j<directionsY.Length;j++)
                 {
                     // j'enregistre les case intermediaire
-                    xMillieu = x + decalagesX[i];
-                    yMillieu = y + directionsY[j];
+                    xMilieu = x + decalagesX[i];
+                    yMilieu = y + directionsY[j];
 
                     // je verifie qu'elle soit dans les limites et s'il y a un piont adverse sur celle-ci
-                    if (DansLesLimites(xMillieu,yMillieu)&& EstUnAdversaire(xMillieu, yMillieu, joueurCourant))
+                    if (DansLesLimites(xMilieu,yMilieu)&& EstUnAdversaire(xMilieu, yMilieu, joueurCourant))
                     {
                         // puis je les enregistres
-                        xArrivee= xMillieu + decalagesX[i];
-                        yArrivee= yMillieu + directionsY[j];
+                        xArrivee= xMilieu + decalagesX[i];
+                        yArrivee= yMilieu + directionsY[j];
 
                         // et pour finir si la case d'après et dans les limites et libre, j'ajoute le coup
                         if ((DansLesLimites(xArrivee, yArrivee)&& plateauDeJeu[xArrivee,yArrivee]==VIDE))
@@ -399,7 +367,6 @@ namespace JeuDeShadi
                     }
                 }
             }
-            
         }//end methode genererCoup
 
         /// <summary>
@@ -431,20 +398,9 @@ namespace JeuDeShadi
             int yArrivee,
             bool estUnePrise)
         {
-            // TODO ÉLÈVE :
-            // Votre méthode doit :
-            // - conserver la couleur du pion avant de modifier sa case de départ ;
-            // - déplacer le pion dans plateauDeJeu ;
-            // - supprimer le pion adverse si estUnePrise vaut true ;
-            // - détecter si le pion vient de gagner ;
-            // - sinon appeler TerminerTour(couleurPion).
-            //
-            // À vous de déterminer l'ordre des traitements et les calculs utiles.
-
             // variables du millieu si prise
-            int xMillieu = 0;
-            int yMillieu = 0;
-
+            int xMilieu = 0;
+            int yMilieu = 0;
             // enregistre la case de départ
             int couleurPion = plateauDeJeu[xDepart,yDepart];
             // Vide la case de départ
@@ -452,13 +408,13 @@ namespace JeuDeShadi
             // enregistre la case d'arrivée
             plateauDeJeu[xArrivee, yArrivee] = couleurPion;
 
-            // si c'est une prise supprime la case du millieu
+            // si c'est une prise,calcul la case du milieu et la supprime
             if(estUnePrise==true)
             {
-                xMillieu = (xDepart + xArrivee) / 2;
-                yMillieu = (yDepart + yArrivee) / 2;
+                xMilieu = (xDepart + xArrivee) / 2;
+                yMilieu = (yDepart + yArrivee) / 2;
 
-                plateauDeJeu[xMillieu,yMillieu] = VIDE;
+                plateauDeJeu[xMilieu,yMilieu] = VIDE;
             }
             // declare la victoire si le piont atteint la ligne adverse
             if (couleurPion==NOIR && yArrivee==9)
