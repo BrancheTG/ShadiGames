@@ -329,8 +329,7 @@ namespace JeuDeShadi
             // - les coordonnées à calculer ;
             // - l'ordre des vérifications ;
             // - la boucle et les conditions nécessaires.
-            int xDepart = 0;
-            int yDepart = 0;
+           
             int xArrivee = 0;
             int yArrivee = 0;
             int [,] deplacementAvant = new int[xArrivee, yArrivee];
@@ -348,18 +347,21 @@ namespace JeuDeShadi
                     {
                         AjouterDeplacement(x, y, xArrivee, yArrivee);
                     }
-                    else if (plateauDeJeu[xArrivee,yArrivee]==CouleurAdverse()) //test pseudo code pour intègrer la 5 b / même si les method ou variables ne sont pas appeler correctement
-                    {
-                        xArrivee = x + 2;
-                        yArrivee = y + 2;
+                    //tentative d'intégration de la partie 5b dans la 5a
+                    //else if (plateauDeJeu[xArrivee,yArrivee]==CouleurAdverse(NOIR)) //test pseudo code pour intègrer la 5 b / même si les method ou variables ne sont pas appeler correctement
+                    //{
+                    //    xArrivee = x + 2;
+                    //    yArrivee = y + 2;
 
-                        AjouterPrise()
-                    }
+                    //    AjouterPrise()
+                    //}
                 }
             }
             
             // Pour une prise, le pion peut sauter vers l'avant ou vers l'arrière.
             int[] directionsY = { avant, -avant };
+            int xMillieu = 0;
+            int yMillieu = 0;
 
             // TODO ÉLÈVE - B : PRISES
             // Une prise est possible lorsqu'un pion adverse se trouve sur la case
@@ -373,9 +375,34 @@ namespace JeuDeShadi
             // AjouterPrise(...). À vous de construire les calculs, les boucles
             // et les conditions nécessaires.
 
+            // je parcours toutes les directions
+            for(int i=0; i<decalagesX.Length;i++)
+            {
+                for(int j=0;j<directionsY.Length;j++)
+                {
+                    // j'enregistre les case intermediaire
+                    xMillieu = x + decalagesX[i];
+                    yMillieu = y + directionsY[j];
+
+                    // je verifie qu'elle soit dans les limites et s'il y a un piont adverse sur celle-ci
+                    if (DansLesLimites(xMillieu,yMillieu)&& EstUnAdversaire(xMillieu, yMillieu, joueurCourant))
+                    {
+                        // puis je les enregistres
+                        xArrivee= xMillieu + decalagesX[i];
+                        yArrivee= yMillieu + directionsY[j];
+
+                        // et pour finir si la case d'après et dans les limites et libre, j'ajoute le coup
+                        if ((DansLesLimites(xArrivee, yArrivee)&& plateauDeJeu[xArrivee,yArrivee]==VIDE))
+                        {
+                            AjouterPrise(x, y, xArrivee, yArrivee);
+                        }
+                    }
+                }
+            }
+
             
 
-        }
+        }//end methode genererCoup
 
         /// <summary>
         /// ÉTAPE 6 - AUTONOMIE ACCOMPAGNÉE
